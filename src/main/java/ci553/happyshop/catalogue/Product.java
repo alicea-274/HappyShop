@@ -89,5 +89,26 @@ public class Product implements Comparable<Product> {
     }
      */
 
+    /**
+     * alice
+     * possible ways to make new product that is copy:
+     * 1) constructor version, copy by:
+     *          Product newP = new Product(existingP);
+     * 2) method version, copy by:
+     *          Product newP = existingP.getCopy();
+     * check slides on OOP design patterns again; keeping both for now so whichever turns out to be better can be used
+     */
+    public Product(Product existing){
+        proId = existing.getProductId();
+        proDescription = existing.getProductDescription();
+        proImageName = existing.getProductImageName();
+        unitPrice = existing.getUnitPrice();
+        orderedQuantity = existing.getOrderedQuantity();
+        stockQuantity = existing.getStockQuantity();
+    }
+
+    public Product getCopy(){
+        return new Product(proId, proDescription, proImageName, unitPrice, orderedQuantity, stockQuantity);
+    }
 }
 
