@@ -35,16 +35,20 @@ class ProductTest {
     void testProductCopyMethod() {
         Product origP = new Product("0001", "toast", "0003.jpg", 15.19, 100);
         Product newP = origP.getCopy();
+        Product sameP = origP;
 
         assertNotSame(origP, newP);
-
+        assertSame(origP, sameP);
         assertSame(origP.getOrderedQuantity(), newP.getOrderedQuantity());
 
-        newP.setOrderedQuantity(5);
-
+        newP.setOrderedQuantity(3);
         assertEquals(1, origP.getOrderedQuantity());
 
+        sameP.setOrderedQuantity(5);
+        assertEquals(5, origP.getOrderedQuantity());
+
         assertNotSame(newP.getOrderedQuantity(), origP.getOrderedQuantity());
+        assertSame(origP.getOrderedQuantity(),sameP.getOrderedQuantity());
     }
 
     @Test
