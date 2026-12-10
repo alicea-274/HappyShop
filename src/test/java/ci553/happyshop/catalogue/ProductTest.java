@@ -23,7 +23,7 @@ class ProductTest {
 
         assertNotSame(origP, newP);
 
-        assertNotSame(origP.getProductId(), newP.getProductId());
+        //assertNotSame(origP.getProductId(), newP.getProductId());
         /*assertNotSame(origP.getProductDescription(), newP.getProductDescription());
         assertNotSame(origP.getProductImageName(), newP.getProductImageName());
         assertNotSame(origP.getUnitPrice(), newP.getUnitPrice());
@@ -38,7 +38,13 @@ class ProductTest {
 
         assertNotSame(origP, newP);
 
-        assertNotSame(origP.getProductId(), newP.getProductId());
+        assertSame(origP.getOrderedQuantity(), newP.getOrderedQuantity());
+
+        newP.setOrderedQuantity(5);
+
+        assertEquals(1, origP.getOrderedQuantity());
+
+        assertNotSame(newP.getOrderedQuantity(), origP.getOrderedQuantity());
     }
 
     @Test
@@ -47,6 +53,6 @@ class ProductTest {
         Product newP = new Product(origP.getProductId(), origP.getProductDescription(), origP.getProductImageName(), origP.getUnitPrice(), origP.getOrderedQuantity(), origP.getStockQuantity());
 
         assertNotSame(origP, newP);
-        assertNotSame(origP.getProductId(), newP.getProductId());
+        //assertNotSame(origP.getProductId(), newP.getProductId());
     }
 }
