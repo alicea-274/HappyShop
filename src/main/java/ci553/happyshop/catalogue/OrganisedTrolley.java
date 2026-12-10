@@ -17,8 +17,7 @@ public class OrganisedTrolley extends Trolley{
         // loop through products, checking if i.productID matches product's productID
         for (int i = 0; i <= products.size(); i++) {
             if (i == products.size()) { // if just checked last product (or trolley is empty)
-                products.add(new Product(product.getProductId(),product.getProductDescription(),
-                        product.getProductImageName(),product.getUnitPrice(),product.getOrderedQuantity(),product.getStockQuantity()));
+                products.add(product.getCopy());
                 break;  // product added, stop looping
             } else if (products.get(i).getProductId().equals(product.getProductId())) { // product already in trolley
                 products.get(i).setOrderedQuantity(products.get(i).getOrderedQuantity() + 1);
@@ -57,14 +56,14 @@ public class OrganisedTrolley extends Trolley{
                 break;  // product added, stop looping
             } else if (Integer.parseInt(products.get(i).getProductId()) > Integer.parseInt(product.getProductId())) {
                 // got to a product that comes after what we're trying to add - product not in list
-                products.add(i, product);   // insert product before first instance of higher productID
+                products.add(i, product.getCopy());   // insert product before first instance of higher productID
                 break;  // product added, stop looping
             }
         }
     }
 
-    @Override
+/*    @Override
     public void clear(){
 
-    }
+    }*/
 }

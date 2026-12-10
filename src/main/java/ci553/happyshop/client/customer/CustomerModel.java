@@ -161,11 +161,7 @@ public class CustomerModel {
                 // Make a shallow copy to avoid modifying the original
                 grouped.put(id,new Product(p.getProductId(),p.getProductDescription(),
                         p.getProductImageName(),p.getUnitPrice(),p.getOrderedQuantity(),p.getStockQuantity()));
-                /**
-                 * alice
-                 * TODO
-                 * in Product class, make version of constructor that takes another product as argument and returns copy?
-                 */
+
             }
         }
         return new ArrayList<>(grouped.values());
